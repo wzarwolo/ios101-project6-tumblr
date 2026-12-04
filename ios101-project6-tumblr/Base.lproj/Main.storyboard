@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="nav-ctl-001">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="nav-scn-001">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="nav-ctl-001" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="nav-bar-001">
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="seg-root-001"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nav-fr-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-640" y="4"/>
+        </scene>
+        <!--Blog Posts-->
+        <scene sceneID="tne-QT-ifu">
+            <objects>
+                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="ios101_project6_tumblr" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="134" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="oPV-vN-fb6">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="PostCell" rowHeight="134" id="Eky-NF-Npg" customClass="PostCell" customModule="ios101_project6_tumblr" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="134"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Eky-NF-Npg" id="vjd-er-237">
+                                            <rect key="frame" x="0.0" y="0.0" width="363" height="134"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="5cg-6O-OPR">
+                                                    <rect key="frame" x="16" y="12" width="110" height="110"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="110" id="c-img-w"/>
+                                                        <constraint firstAttribute="height" constant="110" id="c-img-h"/>
+                                                    </constraints>
+                                                </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Summary" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ans-1x-Iz9">
+                                                    <rect key="frame" x="138" y="12" width="217" height="20"/>
+                                                    <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                                    <color key="textColor" systemColor="labelColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="5cg-6O-OPR" firstAttribute="leading" secondItem="vjd-er-237" secondAttribute="leading" constant="16" id="c-img-lead"/>
+                                                <constraint firstItem="5cg-6O-OPR" firstAttribute="top" secondItem="vjd-er-237" secondAttribute="top" constant="12" id="c-img-top"/>
+                                                <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="5cg-6O-OPR" secondAttribute="bottom" constant="12" id="c-img-botmin"/>
+                                                <constraint firstAttribute="bottom" secondItem="5cg-6O-OPR" secondAttribute="bottom" priority="250" constant="12" id="c-img-botlow"/>
+                                                <constraint firstItem="Ans-1x-Iz9" firstAttribute="leading" secondItem="5cg-6O-OPR" secondAttribute="trailing" constant="12" id="c-lbl-lead"/>
+                                                <constraint firstAttribute="trailing" secondItem="Ans-1x-Iz9" secondAttribute="trailing" constant="8" id="c-lbl-trail"/>
+                                                <constraint firstItem="Ans-1x-Iz9" firstAttribute="top" secondItem="vjd-er-237" secondAttribute="top" constant="12" id="c-lbl-top"/>
+                                                <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="Ans-1x-Iz9" secondAttribute="bottom" constant="12" id="c-lbl-bot"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="postImageView" destination="5cg-6O-OPR" id="qUw-eB-ieB"/>
+                                            <outlet property="summaryLabel" destination="Ans-1x-Iz9" id="e0V-uT-5A7"/>
+                                            <segue destination="det-vc-001" kind="show" identifier="showDetail" id="seg-det-001"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="oPV-vN-fb6" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" id="c-tbl-top"/>
+                            <constraint firstItem="oPV-vN-fb6" firstAttribute="leading" secondItem="8bC-Xf-vdC" secondAttribute="leading" id="c-tbl-lead"/>
+                            <constraint firstAttribute="trailing" secondItem="oPV-vN-fb6" secondAttribute="trailing" id="c-tbl-trail"/>
+                            <constraint firstAttribute="bottom" secondItem="oPV-vN-fb6" secondAttribute="bottom" id="c-tbl-bot"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Blog Posts" largeTitleDisplayMode="always" id="nav-itm-001"/>
+                    <connections>
+                        <outlet property="tableView" destination="oPV-vN-fb6" id="bnX-QB-B66"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="135.1145038167939" y="3.5211267605633805"/>
+        </scene>
+        <!--Post Details-->
+        <scene sceneID="det-scn-001">
+            <objects>
+                <viewController id="det-vc-001" customClass="DetailViewController" customModule="ios101_project6_tumblr" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="det-vw-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="det-img-001">
+                                <rect key="frame" x="0.0" y="103" width="393" height="300"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="300" id="c-dimg-h"/>
+                                </constraints>
+                            </imageView>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" editable="NO" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="det-txt-001">
+                                <rect key="frame" x="0.0" y="403" width="393" height="449"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <string key="text">Caption</string>
+                                <color key="textColor" systemColor="labelColor"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                            </textView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="det-safe-001"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="det-img-001" firstAttribute="top" secondItem="det-safe-001" secondAttribute="top" id="c-dimg-top"/>
+                            <constraint firstItem="det-img-001" firstAttribute="leading" secondItem="det-vw-001" secondAttribute="leading" id="c-dimg-lead"/>
+                            <constraint firstAttribute="trailing" secondItem="det-img-001" secondAttribute="trailing" id="c-dimg-trail"/>
+                            <constraint firstItem="det-txt-001" firstAttribute="top" secondItem="det-img-001" secondAttribute="bottom" id="c-dtxt-top"/>
+                            <constraint firstItem="det-txt-001" firstAttribute="leading" secondItem="det-vw-001" secondAttribute="leading" id="c-dtxt-lead"/>
+                            <constraint firstAttribute="trailing" secondItem="det-txt-001" secondAttribute="trailing" id="c-dtxt-trail"/>
+                            <constraint firstAttribute="bottom" secondItem="det-txt-001" secondAttribute="bottom" id="c-dtxt-bot"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Post Details" largeTitleDisplayMode="never" id="det-nav-001"/>
+                    <connections>
+                        <outlet property="captionTextView" destination="det-txt-001" id="o-det-txt"/>
+                        <outlet property="postImageView" destination="det-img-001" id="o-det-img"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="det-fr-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="900" y="4"/>
+        </scene>
+    </scenes>
+    <resources>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
